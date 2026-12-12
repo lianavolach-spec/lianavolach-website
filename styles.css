@@ -320,3 +320,7 @@ a { color: var(--accent); }
 .event-meta { color: #d9c9ff; font-weight: 500; font-size: .92rem; }
 .event-body p:last-child { color: var(--soft); margin: 0; }
 @media (max-width: 760px) { .event { grid-template-columns: 1fr; gap: 16px; } .event-date { flex-direction: row; gap: 8px; width: auto; padding: 8px 14px; align-items: baseline; justify-content: center; } .event-date strong { font-size: 1.3rem; margin: 0; } .event-cta { justify-self: start; } }
+.events-sub { font-size: .8rem; text-transform: uppercase; letter-spacing: .16em; color: var(--soft); font-weight: 600; margin: 36px 0 0; }
+.events-sub + .event-list { margin-top: 16px; }
+.event-list.past .event { grid-template-columns: auto 1fr; opacity: .8; }
+.event-list.past .event-date { background: rgba(255,255,255,.08); }

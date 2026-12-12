@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -199,12 +199,13 @@
     </div>
   </section>
 
-  <!-- UPCOMING EVENTS (cards hide themselves after their date) -->
+  <!-- EVENTS: cards move from Upcoming to Past automatically after their data-end date -->
   <section id="events" class="section events">
     <div class="container">
-      <p class="eyebrow">Upcoming events</p>
+      <p class="eyebrow">Events</p>
       <h2>Where you can meet me</h2>
-      <div class="event-list">
+      <h3 class="events-sub" id="upcoming-title">Upcoming</h3>
+      <div class="event-list" id="upcoming-list">
         <article class="event" data-end="2026-12-17T14:00:00+02:00">
           <div class="event-date"><span>Dec</span><strong>17</strong><span>2026</span></div>
           <div class="event-body">
@@ -216,6 +217,8 @@
           <a class="btn btn-small event-cta" href="https://luma.com/hi09ppps" target="_blank" rel="noopener">Request to join</a>
         </article>
       </div>
+      <h3 class="events-sub" id="past-title">Past events</h3>
+      <div class="event-list past" id="past-list"></div>
     </div>
   </section>
 
@@ -285,16 +288,20 @@
 </footer>
 
 <script>
-  // Hide past events; hide the whole section and its menu link when none are left
+  // Move finished events from Upcoming to Past events (newest first); hide empty groups
   (function () {
-    var now = Date.now();
-    document.querySelectorAll('.event[data-end]').forEach(function (e) {
-      if (Date.parse(e.getAttribute('data-end')) < now) e.remove();
+    var now = Date.now(), past = document.getElementById('past-list');
+    document.querySelectorAll('#upcoming-list .event[data-end]').forEach(function (e) {
+      if (Date.parse(e.getAttribute('data-end')) < now) {
+        var cta = e.querySelector('.event-cta'); if (cta) cta.remove();
+        past.prepend(e);
+      }
     });
-    if (!document.querySelector('.event')) {
-      var sec = document.getElementById('events'); if (sec) sec.remove();
-      var l = document.querySelector('.nav-events'); if (l) l.remove();
-    }
+    [['upcoming-list', 'upcoming-title'], ['past-list', 'past-title']].forEach(function (p) {
+      if (!document.getElementById(p[0]).children.length) {
+        document.getElementById(p[0]).remove(); document.getElementById(p[1]).remove();
+      }
+    });
   })();
   // Mobile menu
   const toggle = document.querySelector('.menu-toggle');
