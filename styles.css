@@ -207,3 +207,51 @@ a { color: var(--purple-600); }
   radial-gradient(circle, transparent 2.6px, #fff 2.8px, #fff 3.8px, transparent 4px) 0 50% / 10px 10px no-repeat,
   radial-gradient(circle, #c9b3ff 3.8px, transparent 4.2px) 12px 50% / 10px 10px no-repeat,
   radial-gradient(circle, #9b6bff 3.8px, transparent 4.2px) 24px 50% / 10px 10px no-repeat; }
+
+/* Service icons */
+.card-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 18px; color: var(--purple-700); border: 1.5px solid var(--purple-500); background: #fff; }
+.card-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hero stats */
+.hero-stats { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 14px 34px; }
+.hero-stats li { display: flex; flex-direction: column; max-width: 170px; }
+.hero-stats strong { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 1.35rem; color: var(--navy); }
+.hero-stats span { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+
+/* Connect-the-dots map */
+.connect-map { position: relative; width: 100%; max-width: 470px; aspect-ratio: 1; margin: 0 auto; }
+.connect-map::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 1.5px dashed rgba(122,69,240,.18); }
+.map-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map-lines line { stroke: #8a6be0; stroke-width: 3; stroke-dasharray: 0 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.map-portrait { position: absolute; left: 50%; top: 50%; width: 44%; max-width: none; margin: 0; transform: translate(-50%, -50%); box-shadow: 0 18px 50px rgba(26,33,99,.18); }
+.node { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 9px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: .82rem; font-weight: 500; color: var(--navy); white-space: nowrap; box-shadow: 0 4px 14px rgba(26,33,99,.07); animation: float 6s ease-in-out infinite; }
+.node:nth-of-type(2n) { animation-delay: -3s; }
+.node i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.node.n1 i { border: 1.8px solid var(--navy); }
+.node.n2 i { background: #c9b3ff; }
+.node.n3 i { background: #7a45f0; }
+.side { position: absolute; top: -4px; font-family: "Montserrat", sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--purple-600); opacity: .7; }
+.side-il { left: 0; } .side-gl { right: 0; }
+@keyframes float { 0%,100% { margin-top: 0; } 50% { margin-top: -5px; } }
+@media (prefers-reduced-motion: reduce) { .node { animation: none; } }
+
+/* How I work */
+.how h2 { max-width: 16em; }
+.steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 13px; right: 13px; top: 13px; height: 6px; transform: translateY(-50%); background: radial-gradient(circle, rgba(255,255,255,.45) 1.6px, transparent 2px) 0 50% / 12px 6px repeat-x; }
+.steps li { position: relative; }
+.steps h3 { color: #fff; margin-top: 22px; font-size: 1.4rem; }
+.steps p { color: #c9c6e6; margin: 0; }
+.step-dot { position: relative; display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); }
+.step-dot.d1 { border: 3px solid #fff; }
+.step-dot.d2 { background: #c9b3ff; box-shadow: 0 0 0 6px var(--navy); }
+.step-dot.d3 { background: #9b6bff; box-shadow: 0 0 0 6px var(--navy), 0 0 24px rgba(155,107,255,.8); }
+.step-dot.d1 { box-shadow: 0 0 0 6px var(--navy); }
+
+@media (max-width: 960px) { .connect-map { max-width: 420px; } }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 30px; }
+  .steps::before { left: 13px; right: auto; top: 13px; bottom: 13px; width: 6px; height: auto; transform: translateX(-50%); background: radial-gradient(circle, rgba(255,255,255,.45) 1.6px, transparent 2px) 50% 0 / 6px 12px repeat-y; }
+  .node { font-size: .72rem; padding: 5px 10px 5px 7px; }
+  .connect-map { max-width: 340px; margin-top: 10px; }
+}
