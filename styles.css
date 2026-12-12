@@ -158,3 +158,14 @@ a { color: var(--purple-600); }
   .form { padding: 24px; }
   .soon { padding: 40px 20px; }
 }
+
+/* Client logos */
+.logos { padding: 40px 0 8px; }
+.logos-title { text-align: center; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--muted); margin: 0 0 24px; }
+.logo-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 48px; }
+.logo-row li { display: flex; align-items: center; height: 44px; }
+.logo-row img { max-height: 36px; max-width: 150px; width: auto; height: auto; opacity: .75; transition: opacity .2s, filter .2s; }
+.logo-row img.mono { filter: brightness(0); opacity: .6; }
+.logo-row img.keep-color { filter: grayscale(1); }
+.logo-row img:hover { opacity: 1; filter: none; }
+@media (max-width: 640px) { .logo-row { gap: 22px 32px; } .logo-row img { max-height: 28px; max-width: 120px; } }
