@@ -253,5 +253,5 @@ a { color: var(--purple-600); }
   .steps { grid-template-columns: 1fr; gap: 30px; }
   .steps::before { left: 13px; right: auto; top: 13px; bottom: 13px; width: 6px; height: auto; transform: translateX(-50%); background: radial-gradient(circle, rgba(255,255,255,.45) 1.6px, transparent 2px) 50% 0 / 6px 12px repeat-y; }
   .node { font-size: .72rem; padding: 5px 10px 5px 7px; }
-  .connect-map { max-width: 340px; margin-top: 10px; }
+  .connect-map { max-width: 300px; margin-top: 10px; }
 }
