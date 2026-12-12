@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 
@@ -28,6 +28,7 @@
       <a href="#about">About</a>
       <a href="#clients">Clients</a>
       <a href="#workshops">Workshops</a>
+      <a href="#events" class="nav-events">Events</a>
       <a href="#contact" class="btn btn-small">Get a price offer</a>
     </nav>
   </div>
@@ -198,6 +199,26 @@
     </div>
   </section>
 
+  <!-- UPCOMING EVENTS (cards hide themselves after their date) -->
+  <section id="events" class="section events">
+    <div class="container">
+      <p class="eyebrow">Upcoming events</p>
+      <h2>Where you can meet me</h2>
+      <div class="event-list">
+        <article class="event" data-end="2026-12-17T14:00:00+02:00">
+          <div class="event-date"><span>Dec</span><strong>17</strong><span>2026</span></div>
+          <div class="event-body">
+            <p class="work-tag">Conference · MedTech &amp; HealthTech</p>
+            <h3>medicoast | Leading HealthTech Innovation</h3>
+            <p class="event-meta">Thursday, 9:00 to 14:00 · Caesarea, Israel</p>
+            <p>The first medicoast conference, by the Coastal Plain Growth Directorate, brings together the region's HealthTech ecosystem: trends and investment in HealthTech, AI in medicine, medical device research and innovation, a regional growth panel and local startups. I'm leading the content program.</p>
+          </div>
+          <a class="btn btn-small event-cta" href="https://luma.com/hi09ppps" target="_blank" rel="noopener">Request to join</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT / PRICE OFFER -->
   <section id="contact" class="section section-tint">
     <div class="container contact-grid">
@@ -264,6 +285,17 @@
 </footer>
 
 <script>
+  // Hide past events; hide the whole section and its menu link when none are left
+  (function () {
+    var now = Date.now();
+    document.querySelectorAll('.event[data-end]').forEach(function (e) {
+      if (Date.parse(e.getAttribute('data-end')) < now) e.remove();
+    });
+    if (!document.querySelector('.event')) {
+      var sec = document.getElementById('events'); if (sec) sec.remove();
+      var l = document.querySelector('.nav-events'); if (l) l.remove();
+    }
+  })();
   // Mobile menu
   const toggle = document.querySelector('.menu-toggle');
   const links = document.getElementById('nav-links');
