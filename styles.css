@@ -67,9 +67,7 @@ a { color: var(--purple-600); }
 .logo { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; }
 .logo-text { font-family: "Montserrat", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .22em; font-size: 1rem; }
 .logo-mark { display: inline-flex; align-items: center; gap: 5px; }
-.logo-mark i { width: 9px; height: 9px; border-radius: 50%; border: 1.6px solid var(--navy); }
-.logo-mark i:nth-child(2) { border-color: var(--purple-700); }
-.logo-mark i:nth-child(3) { border-color: var(--purple-500); background: var(--purple-500); }
+
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-links a:not(.btn) { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
 .nav-links a:not(.btn):hover { color: var(--purple-600); }
@@ -184,15 +182,30 @@ a { color: var(--purple-600); }
 .logo-row img[alt="Ferticalm"] { height: 42px; }
 @media (max-width: 640px) { .logo-row { gap: 22px 32px; } .logo-row img { height: 26px; max-width: 130px; } .logo-row img.word { height: 11px; } }
 
-/* Connect-the-dots motif (from Liana's logo) */
-.dots-path { position: relative; list-style: none; margin: 40px 0 0; padding: 0; display: flex; align-items: center; justify-content: space-between; max-width: 560px; }
-.dots-path::before { content: ""; position: absolute; left: 23px; right: 23px; top: 50%; height: 4px; transform: translateY(-50%); background: radial-gradient(circle, #6a55c8 1.4px, transparent 1.8px) 0 50% / 9px 4px repeat-x; }
-.dots-path li { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--c, var(--navy)); color: var(--c, var(--navy)); }
-.dots-path svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.dots-path li:nth-child(1) { --c: #1a2163; } .dots-path li:nth-child(2) { --c: #2a2a82; } .dots-path li:nth-child(3) { --c: #3a2c9c; }
-.dots-path li:nth-child(4) { --c: #4a2eb2; } .dots-path li:nth-child(5) { --c: #5a2fc2; } .dots-path li:nth-child(6) { --c: #7444dc; } .dots-path li:nth-child(7) { --c: #9b6bff; }
 .dotted-bg { background: var(--navy) radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.6px) 0 0 / 22px 22px; }
 .section-dark { background-color: var(--navy); }
 .hero-facts strong { color: var(--navy); }
 .site-footer { background: var(--navy); }
-@media (max-width: 760px) { .dots-path li { width: 38px; height: 38px; } .dots-path svg { width: 18px; height: 18px; } .logo-text { font-size: .85rem; letter-spacing: .16em; } }
+@media (max-width: 760px) { .logo-text { font-size: .85rem; letter-spacing: .16em; } }
+
+/* Three-dot mark: outline, faded, full */
+.logo-mark i, .card-dots i, .dots-hero i { display: block; border-radius: 50%; flex: none; }
+.logo-mark i { width: 10px; height: 10px; }
+.logo-mark i:nth-child(1), .card-dots i:nth-child(1), .dots-hero i:nth-of-type(1) { border: 1.8px solid var(--navy); background: #fff; }
+.logo-mark i:nth-child(2), .card-dots i:nth-child(2), .dots-hero i:nth-of-type(2) { background: #c9b3ff; opacity: .75; }
+.logo-mark i:nth-child(3), .card-dots i:nth-child(3), .dots-hero i:nth-of-type(3) { background: #7a45f0; }
+.card-dots { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.card-dots i { width: 12px; height: 12px; }
+.card-accent .card-dots i:nth-child(1) { border-color: #fff; background: transparent; }
+.dots-hero { display: flex; align-items: center; margin-top: 44px; max-width: 420px; }
+.dots-hero i { width: 22px; height: 22px; }
+.dots-hero i:nth-of-type(1) { border-width: 2.5px; }
+.dots-hero b { flex: 1; height: 6px; margin: 0 10px; background: radial-gradient(circle, #8a6be0 1.6px, transparent 2px) 0 50% / 10px 6px repeat-x; }
+.eyebrow::before { width: 34px; height: 10px; background:
+  radial-gradient(circle, transparent 2.6px, var(--navy) 2.8px, var(--navy) 3.8px, transparent 4px) 0 50% / 10px 10px no-repeat,
+  radial-gradient(circle, #c9b3ff 3.8px, transparent 4.2px) 12px 50% / 10px 10px no-repeat,
+  radial-gradient(circle, #7a45f0 3.8px, transparent 4.2px) 24px 50% / 10px 10px no-repeat; opacity: 1; }
+.eyebrow-light::before { background:
+  radial-gradient(circle, transparent 2.6px, #fff 2.8px, #fff 3.8px, transparent 4px) 0 50% / 10px 10px no-repeat,
+  radial-gradient(circle, #c9b3ff 3.8px, transparent 4.2px) 12px 50% / 10px 10px no-repeat,
+  radial-gradient(circle, #9b6bff 3.8px, transparent 4.2px) 24px 50% / 10px 10px no-repeat; }
