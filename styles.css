@@ -285,7 +285,7 @@ a { color: var(--accent); }
 .site-footer { background: #070920; border-top: 1px solid var(--edge); }
 
 /* Hero visual */
-.hero-visual { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 1; display: grid; place-items: center; }
+.hero-visual { position: relative; width: 100%; max-width: 300px; margin: 0 auto; aspect-ratio: 1; display: grid; place-items: center; }
 .glow { position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(from 120deg, #6d8bff, #8b5cf6, #c9b3ff, #6d8bff); filter: blur(46px); opacity: .45; animation: spin 18s linear infinite; }
 .hero-portrait { position: relative; width: 82%; max-width: none; margin: 0; padding: 4px; background: conic-gradient(from 200deg, #6d8bff, #8b5cf6, #c9b3ff, #6d8bff); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 .chip { position: absolute; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 14px; background: rgba(17,21,58,.8); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); color: #fff; font-size: .88rem; font-weight: 500; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
@@ -295,4 +295,12 @@ a { color: var(--accent); }
 .chip-b { right: -4%; top: 10%; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
-@media (max-width: 760px) { .hero-visual { max-width: 320px; } .chip { font-size: .78rem; padding: 8px 12px 8px 10px; } .chip-a { left: 0; } .chip-b { right: 0; } }
+@media (max-width: 760px) { .hero-visual { max-width: 240px; } .chip { font-size: .78rem; padding: 8px 12px 8px 10px; } .chip-a { left: 0; } .chip-b { right: 0; } }
+
+/* Logos marquee (moves right to left) */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee .logo-row { flex-wrap: nowrap; justify-content: flex-start; width: max-content; gap: 0; animation: marquee 40s linear infinite; }
+.marquee .logo-row li { padding: 0 34px; }
+.marquee:hover .logo-row { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee .logo-row { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .marquee .logo-row li[aria-hidden] { display: none; } }
