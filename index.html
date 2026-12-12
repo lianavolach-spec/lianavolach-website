@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -149,9 +149,9 @@
           <p>Leading the process of building a mental health innovation partnership between a New York philanthropic foundation and a major Israeli health organization.</p>
         </article>
         <article class="work-item">
-          <p class="work-tag">Content · Investors · Events</p>
-          <h3>Content and investor program for MIXiii</h3>
-          <p>For MIXiii, Israel's international life science and health tech week, I built the content program, brought leading investors from Israel and abroad, and moderated sessions on stage. I also speak at and curate regional innovation conferences such as Medicoast.</p>
+          <p class="work-tag">Conferences · Content · Moderation</p>
+          <h3>Original conference content, top speakers and moderation</h3>
+          <p>I design unique, original content programs for conferences, bring the leading KOLs and investors in each field from Israel and abroad, and moderate on stage. Examples include MIXiii, Israel's international life science and health tech week, and Medicoast.</p>
         </article>
       </div>
     </div>
@@ -196,14 +196,14 @@
     </div>
   </section>
 
-  <!-- WORKSHOPS COMING SOON -->
+  <!-- WORKSHOPS -->
   <section id="workshops" class="section">
     <div class="container">
       <div class="soon">
-        <span class="badge">Coming soon</span>
+        <span class="badge">Now booking</span>
         <h2>Curated workshops for your startup</h2>
-        <p>Hands-on workshops designed for HealthTech founders and teams, on partnerships, working with the health system, and building your path to investors and customers. Each one is shaped around where your startup is today.</p>
-        <a href="#contact" class="btn" data-interest="workshops">Join the waitlist</a>
+        <p>Hands-on strategy workshops for HealthTech founders and teams, on partnerships, working with the health system, and building your path to investors and customers. Each workshop is prepared in advance with market and partner mapping, shaped around where your startup is today, and ends with a clear, prioritized roadmap.</p>
+        <a href="#contact" class="btn" data-interest="workshops">Book a workshop</a>
       </div>
     </div>
   </section>
@@ -245,7 +245,7 @@
             <option>Strategy workshop &amp; roadmap</option>
             <option>Venture scouting &amp; investor day</option>
             <option>Strategic advisory for a health organization</option>
-            <option value="Curated startup workshops (waitlist)">Curated startup workshops (waitlist)</option>
+            <option value="Curated startup workshop">Curated startup workshop</option>
             <option>Something else</option>
           </select>
         </label>
@@ -284,9 +284,9 @@
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     links.classList.remove('open'); toggle.setAttribute('aria-expanded', false);
   }));
-  // "Join the waitlist" preselects the workshops option
+  // "Book a workshop" preselects the workshops option
   document.querySelector('[data-interest="workshops"]').addEventListener('click', () => {
-    document.getElementById('service').value = 'Curated startup workshops (waitlist)';
+    document.getElementById('service').value = 'Curated startup workshop';
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
