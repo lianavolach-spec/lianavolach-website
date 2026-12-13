@@ -326,3 +326,9 @@ a { color: var(--accent); }
 .event-list.past .event-date { background: rgba(255,255,255,.08); }
 .logo-row img.tall { height: 58px; }
 @media (max-width: 640px) { .logo-row img.tall { height: 44px; } }
+
+/* Animated dots above the hero description */
+.hero-dots { display: flex; gap: 8px; margin-bottom: 18px; }
+.hero-dots i { width: 14px; height: 14px; }
+.hero-dots i:nth-child(1) { border-width: 2.2px; }
+.hero-eyebrow::before { display: none; }
