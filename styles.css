@@ -324,3 +324,5 @@ a { color: var(--accent); }
 .events-sub + .event-list { margin-top: 16px; }
 .event-list.past .event { grid-template-columns: auto 1fr; opacity: .8; }
 .event-list.past .event-date { background: rgba(255,255,255,.08); }
+.logo-row img.tall { height: 58px; }
+@media (max-width: 640px) { .logo-row img.tall { height: 44px; } }
